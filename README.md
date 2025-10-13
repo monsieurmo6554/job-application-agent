@@ -45,6 +45,7 @@ Job Description + Your CV
 ### Prerequisites
 
 - Python 3.9+
+- Node.js 18+
 - OpenAI API key ([Get one here](https://platform.openai.com/api-keys))
 
 ### Installation
@@ -74,21 +75,54 @@ cp .env.example .env
 # OPENAI_API_KEY=your-key-here
 ```
 
-3. **Run the server:**
+3. **Set up frontend:**
 ```bash
-python main.py
+cd frontend
 
-# Or with uvicorn:
-uvicorn main:app --reload
+# Install dependencies
+npm install
+
+# Frontend .env is already configured for local development
+# (Points to http://localhost:8000)
 ```
 
-Server will start at `http://localhost:8000`
+4. **Run the application:**
+
+Terminal 1 (Backend):
+```bash
+cd backend
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+python main.py
+```
+
+Terminal 2 (Frontend):
+```bash
+cd frontend
+npm run dev
+```
+
+- Backend API: `http://localhost:8000`
+- Frontend App: `http://localhost:5173`
 
 ---
 
 ## 📖 Usage
 
-### Option 1: API with PDF Upload
+### Option 1: Web Interface (Recommended)
+
+1. Start both backend and frontend (see Quick Start above)
+2. Open `http://localhost:5173` in your browser
+3. Paste job description
+4. Upload your CV (PDF)
+5. Click "Analyze Application"
+6. Get instant results with:
+   - Match score and analysis
+   - Tailored cover letter
+   - Resume suggestions
+   - Follow-up email template
+   - Copy-to-clipboard functionality
+
+### Option 2: API with PDF Upload
 
 ```bash
 curl -X POST http://localhost:8000/analyze \
@@ -96,7 +130,7 @@ curl -X POST http://localhost:8000/analyze \
   -F "cv_file=@/path/to/your/cv.pdf"
 ```
 
-### Option 2: API with Text
+### Option 3: API with Text
 
 ```bash
 curl -X POST http://localhost:8000/analyze-text \
@@ -107,7 +141,7 @@ curl -X POST http://localhost:8000/analyze-text \
   }'
 ```
 
-### Option 3: Interactive Testing
+### Option 4: Interactive API Testing
 
 Visit `http://localhost:8000/docs` for interactive API documentation (Swagger UI)
 
@@ -169,6 +203,17 @@ backend/
 └── services/
     ├── workflow.py           # LangGraph orchestration
     └── pdf_parser.py         # PDF text extraction
+
+frontend/
+├── src/
+│   ├── App.jsx               # Main application component
+│   ├── components/
+│   │   └── Results.jsx       # Results display component
+│   ├── services/
+│   │   └── api.js            # Backend API integration
+│   └── index.css             # TailwindCSS styles
+├── package.json              # Node dependencies
+└── .env                      # Frontend config (API URL)
 ```
 
 ---
