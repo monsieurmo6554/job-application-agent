@@ -8,8 +8,6 @@ import json
 from openai import OpenAI
 from models.schemas import ApplicationState
 
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-
 
 def generate_application(state: ApplicationState) -> ApplicationState:
     """
@@ -29,6 +27,9 @@ def generate_application(state: ApplicationState) -> ApplicationState:
     projects_to_highlight = state.get("projects_to_highlight", [])
     strengths = state.get("strengths", [])
     match_score = state.get("match_score", 0)
+    
+    # Create client here to ensure API key is loaded
+    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
     prompt = f"""You are an expert career coach helping a candidate apply for a job.
 
@@ -67,7 +68,7 @@ Guidelines:
 
     try:
         response = client.chat.completions.create(
-            model="gpt-4",
+            model="gpt-3.5-turbo",
             messages=[
                 {"role": "system", "content": "You are an expert career coach creating tailored application materials. Always respond with valid JSON."},
                 {"role": "user", "content": prompt}

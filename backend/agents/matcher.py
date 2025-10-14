@@ -8,8 +8,6 @@ import json
 from openai import OpenAI
 from models.schemas import ApplicationState
 
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-
 
 def match_resume(state: ApplicationState) -> ApplicationState:
     """
@@ -28,6 +26,9 @@ def match_resume(state: ApplicationState) -> ApplicationState:
     required_skills = state.get("required_skills", [])
     experience_level = state.get("experience_level", "")
     ats_keywords = state.get("ats_keywords", [])
+    
+    # Create client here to ensure API key is loaded
+    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
     prompt = f"""You are an expert recruiter comparing a candidate's resume against job requirements.
 
@@ -62,7 +63,7 @@ Be honest about the match score. Consider:
 
     try:
         response = client.chat.completions.create(
-            model="gpt-4",
+            model="gpt-3.5-turbo",
             messages=[
                 {"role": "system", "content": "You are an expert recruiter assessing candidate-job fit. Always respond with valid JSON."},
                 {"role": "user", "content": prompt}

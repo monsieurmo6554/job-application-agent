@@ -1,0 +1,35 @@
+{
+  "job_analysis": {
+    "required_skills": ["React", "JavaScript", "Mobile Development", "RESTful APIs", "Git", "Testing Frameworks"],
+    "experience_level": "Mid-Level",
+    "red_flags": ["Vague role responsibilities", "No specific salary mentioned"],
+    "ats_keywords": ["react", "javascript", "mobile", "api", "git", "testing", "agile", "ci/cd"],
+    "company_culture": "Fast-paced startup environment with focus on innovation"
+  },
+  "resume_match": {
+    "match_score": 87,
+    "skills_matched": ["React", "JavaScript", "Mobile Development", "RESTful APIs", "Git"],
+    "skills_missing": ["Testing Frameworks"],
+    "projects_to_highlight": [
+      "DriveSwift mobile apps with React + Capacitor",
+      "Test automation framework with 400+ tests"
+    ],
+    "strengths": [
+      "Strong React and JavaScript experience",
+      "Mobile app development expertise",
+      "API integration skills",
+      "Version control proficiency"
+    ]
+  },
+  "application_materials": {
+    "cover_letter": "Dear Hiring Manager,\n\nI am excited to apply for the Software Engineer position at TechCorp Solutions. With 4 years of experience in React and JavaScript development, I am confident that my skills align perfectly with your requirements.\n\nMy experience building mobile applications using React Native directly matches your need for mobile development expertise. I have successfully developed and maintained React-based web applications, implemented RESTful API integrations, and have strong proficiency with Git version control.\n\nI am particularly drawn to this role because it combines my passion for mobile development with the opportunity to work on innovative web platforms. My experience with cross-functional collaboration and problem-solving makes me an ideal candidate for your dynamic team.\n\nI would welcome the opportunity to discuss how my skills can contribute to TechCorp Solutions' continued success.\n\nBest regards,\nHammed Ogunrinola",
+    "resume_suggestions": [
+      "Emphasize your React Native mobile app development experience in the summary",
+      "Add specific metrics to your project descriptions (e.g., 'Improved app performance by 30%')",
+      "Include any testing framework experience you may have",
+      "Highlight your API integration projects with specific technologies used"
+    ],
+    "follow_up_email": "Hi [Hiring Manager],\n\nI wanted to follow up on my application for the Software Engineer position at [Company Name]. I'm very excited about the opportunity and would love to discuss how my React and mobile development experience can contribute to your team.\n\nThank you for your time and consideration.\n\nBest regards,\nHammed Ogunrinola"
+  },
+  "processing_time": 2.3
+}

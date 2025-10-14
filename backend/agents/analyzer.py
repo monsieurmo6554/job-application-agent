@@ -8,8 +8,6 @@ import json
 from openai import OpenAI
 from models.schemas import ApplicationState
 
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-
 
 def analyze_job(state: ApplicationState) -> ApplicationState:
     """
@@ -24,6 +22,9 @@ def analyze_job(state: ApplicationState) -> ApplicationState:
     """
 
     job_description = state["job_description"]
+    
+    # Create client here to ensure API key is loaded
+    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
     prompt = f"""You are an expert recruiter and career coach. Analyze this job description in detail.
 
@@ -45,7 +46,7 @@ Be specific and actionable. If you see phrases like "fast-paced environment", "w
 
     try:
         response = client.chat.completions.create(
-            model="gpt-4",
+            model="gpt-3.5-turbo",
             messages=[
                 {"role": "system", "content": "You are an expert recruiter analyzing job descriptions. Always respond with valid JSON."},
                 {"role": "user", "content": prompt}

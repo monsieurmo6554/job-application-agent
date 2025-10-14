@@ -104,57 +104,59 @@ function App() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
       {/* Header */}
-      <header className="bg-white shadow-md border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
-          <div className="text-center space-y-4">
-            <h1 className="text-5xl md:text-6xl font-bold text-gray-900">
+      <header className="bg-white shadow-lg border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16">
+          <div className="text-center space-y-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
               Job Application AI Agent
             </h1>
-            <p className="text-xl text-gray-600">
+            <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Analyze job descriptions and generate tailored applications with AI
             </p>
-            <div className="flex justify-center pt-2">
-              <div className="bg-blue-100 text-blue-800 px-6 py-3 rounded-lg font-semibold text-lg">
-                Powered by GPT-4
+            <div className="flex justify-center pt-6">
+              <div className="bg-gradient-to-r from-blue-100 to-purple-100 text-blue-800 px-8 py-4 rounded-xl font-semibold text-lg shadow-sm">
+                Powered by GPT-3.5-Turbo
               </div>
             </div>
           </div>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20">
+      <main className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12 py-24">
         {/* Input Form */}
-        <div className="bg-white rounded-3xl shadow-2xl p-12 md:p-16 mb-24">
-          <form onSubmit={handleSubmit} className="space-y-12">
-            {/* Job Description */}
-            <div>
-              <label htmlFor="job-description" className="block text-2xl font-bold text-gray-800 mb-6 text-center">
-                Job Description *
-              </label>
+        <div className="bg-white">
+          <form onSubmit={handleSubmit} className="space-y-16">
+            {/* Job Description Section */}
+            <div className="space-y-4 text-center">
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900 mb-2">Job Description</h2>
+                <p className="text-gray-600">Paste the complete job description you want to analyze</p>
+              </div>
               <textarea
                 id="job-description"
                 value={jobDescription}
                 onChange={(e) => setJobDescription(e.target.value)}
                 placeholder="Paste the full job description here (minimum 50 characters)...&#10;&#10;Example:&#10;Senior Software Engineer&#10;Company XYZ&#10;&#10;We are seeking an experienced engineer with skills in..."
-                className="w-full h-72 px-8 py-6 text-lg border-2 border-gray-300 rounded-xl focus:ring-4 focus:ring-blue-300 focus:border-blue-500 transition-all resize-none"
+                className="w-full h-[250px] px-4 py-3 text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all resize-none"
                 disabled={loading}
               />
-              <p className="text-lg text-gray-600 mt-4 font-medium text-center">
+              <p className="text-sm text-gray-500">
                 {jobDescription.length} characters {jobDescription.length >= 50 ? '✓' : `(${50 - jobDescription.length} more needed)`}
               </p>
             </div>
 
-            {/* CV Upload */}
-            <div>
-              <label className="block text-2xl font-bold text-gray-800 mb-6 text-center">
-                Your CV/Resume (PDF) *
-              </label>
+            {/* CV Upload Section */}
+            <div className="space-y-4 text-center">
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900 mb-2">Your CV/Resume</h2>
+                <p className="text-gray-600">Upload your CV in PDF format for analysis</p>
+              </div>
 
               <div
-                className={`relative border-3 border-dashed rounded-xl p-20 text-center transition-all ${
+                className={`relative border-2 border-dashed rounded-lg p-12 text-center transition-all ${
                   dragActive
-                    ? 'border-blue-500 bg-blue-50 scale-105'
-                    : 'border-gray-300 hover:border-blue-400 hover:bg-gray-50'
+                    ? 'border-blue-500 bg-blue-50'
+                    : 'border-gray-300 hover:border-gray-400 hover:bg-gray-50'
                 } ${loading ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
                 onDragEnter={handleDrag}
                 onDragLeave={handleDrag}
@@ -172,24 +174,24 @@ function App() {
                 />
 
                 {cvFile ? (
-                  <div className="flex flex-col items-center justify-center gap-6">
-                    <div className="bg-green-100 p-6 rounded-full">
-                      <FiUpload className="text-green-600 text-5xl" />
+                  <div className="flex flex-col items-center justify-center gap-4">
+                    <div className="bg-green-100 p-4 rounded-full">
+                      <FiUpload className="text-green-600 text-3xl" />
                     </div>
                     <div className="text-center">
-                      <p className="font-bold text-2xl text-gray-900 mb-2">{cvFile.name}</p>
-                      <p className="text-lg text-gray-600">
+                      <p className="font-bold text-lg text-gray-900 mb-1">{cvFile.name}</p>
+                      <p className="text-sm text-gray-600">
                         {(cvFile.size / 1024 / 1024).toFixed(2)} MB • PDF Document ✓
                       </p>
                     </div>
                   </div>
                 ) : (
                   <div>
-                    <FiUpload className="text-blue-400 text-7xl mx-auto mb-6" />
-                    <p className="text-2xl text-gray-800 font-bold mb-3">
+                    <FiUpload className="text-gray-400 text-5xl mx-auto mb-4" />
+                    <p className="text-lg text-gray-800 font-semibold mb-2">
                       Drop your PDF here or click to browse
                     </p>
-                    <p className="text-lg text-gray-500">
+                    <p className="text-sm text-gray-500">
                       Supports PDF files up to 10MB
                     </p>
                   </div>
@@ -199,35 +201,33 @@ function App() {
 
             {/* Error Message */}
             {error && (
-              <div className="bg-red-50 border-2 border-red-300 rounded-xl p-8 flex items-start gap-4 animate-shake justify-center">
-                <FiAlertCircle className="text-red-600 text-3xl flex-shrink-0 mt-0.5" />
-                <div className="text-center">
-                  <p className="text-red-900 font-bold text-xl">Error</p>
-                  <p className="text-red-700 text-lg mt-2">{error}</p>
+              <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex items-start gap-3 text-center justify-center">
+                <FiAlertCircle className="text-red-600 text-xl flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-red-900 font-semibold">Error</p>
+                  <p className="text-red-700 text-sm mt-1">{error}</p>
                 </div>
               </div>
             )}
 
-            {/* Buttons */}
-            <div className="flex flex-col sm:flex-row gap-6 pt-8 justify-center">
+            {/* Action Button */}
+            <div className="pt-8 text-center">
               <button
                 type="submit"
                 disabled={loading}
-                className={`flex-1 sm:flex-initial sm:min-w-[350px] flex items-center justify-center gap-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white py-6 px-10 rounded-xl font-bold text-2xl shadow-lg transition-all ${
+                className={`inline-flex items-center justify-center bg-blue-600 text-white py-4 px-10 rounded-lg font-semibold text-lg shadow-lg transition-all transform ${
                   loading
                     ? 'opacity-50 cursor-not-allowed'
-                    : 'hover:from-blue-700 hover:to-blue-800 hover:shadow-xl active:scale-95 transform'
+                    : 'hover:bg-blue-700 hover:shadow-xl hover:scale-105 active:scale-95'
                 }`}
               >
                 {loading ? (
                   <>
-                    <FiLoader className="animate-spin text-3xl" />
+                    <FiLoader className="animate-spin text-xl mr-3" />
                     Analyzing... (15-30s)
                   </>
                 ) : (
-                  <>
-                    Analyze Application
-                  </>
+                  'Analyze Application'
                 )}
               </button>
 
@@ -235,7 +235,7 @@ function App() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="sm:w-auto sm:min-w-[200px] px-10 py-6 border-2 border-gray-300 text-gray-700 rounded-xl font-bold text-xl hover:bg-gray-100 hover:border-gray-400 transition-all"
+                  className="ml-4 inline-flex items-center justify-center px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-semibold text-lg hover:bg-gray-50 transition-all"
                 >
                   Reset
                 </button>
@@ -257,26 +257,43 @@ function App() {
 
         {/* Loading State */}
         {loading && (
-          <div className="text-center py-12">
-            <FiLoader className="animate-spin text-6xl text-blue-600 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-800 mb-2">
-              Analyzing Your Application
-            </h3>
-            <p className="text-gray-600">
-              Our AI agents are working hard to create your personalized package...
-            </p>
-            <div className="mt-6 max-w-md mx-auto space-y-2">
-              <div className="flex items-center gap-3 text-sm text-gray-600">
-                <div className="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></div>
-                Analyzing job requirements
+          <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12 py-24">
+            <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-12 text-center">
+              {/* Main Loading Animation */}
+              <div className="mb-8">
+                <div className="relative w-20 h-20 mx-auto mb-6">
+                  <div className="absolute inset-0 border-4 border-blue-200 rounded-full"></div>
+                  <div className="absolute inset-0 border-4 border-blue-600 rounded-full border-t-transparent animate-spin"></div>
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-3">
+                  Analyzing Your Application
+                </h3>
+                <p className="text-gray-600 text-lg">
+                  Our AI agents are working hard to create your personalized package...
+                </p>
               </div>
-              <div className="flex items-center gap-3 text-sm text-gray-600">
-                <div className="w-2 h-2 bg-blue-600 rounded-full animate-pulse" style={{ animationDelay: '0.2s' }}></div>
-                Matching your experience
+
+              {/* Progress Steps */}
+              <div className="max-w-md mx-auto space-y-4">
+                <div className="flex items-center gap-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                  <div className="w-3 h-3 bg-blue-600 rounded-full animate-pulse"></div>
+                  <span className="text-gray-800 font-medium">Agent 1: Analyzing job requirements</span>
+                </div>
+                <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                  <div className="w-3 h-3 bg-gray-400 rounded-full animate-pulse" style={{ animationDelay: '0.5s' }}></div>
+                  <span className="text-gray-600 font-medium">Agent 2: Matching your experience</span>
+                </div>
+                <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                  <div className="w-3 h-3 bg-gray-400 rounded-full animate-pulse" style={{ animationDelay: '1s' }}></div>
+                  <span className="text-gray-600 font-medium">Agent 3: Generating application materials</span>
+                </div>
               </div>
-              <div className="flex items-center gap-3 text-sm text-gray-600">
-                <div className="w-2 h-2 bg-blue-600 rounded-full animate-pulse" style={{ animationDelay: '0.4s' }}></div>
-                Generating application materials
+
+              {/* Estimated Time */}
+              <div className="mt-8 p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                <p className="text-yellow-800 font-medium">
+                  ⏱️ Estimated time: 15-30 seconds
+                </p>
               </div>
             </div>
           </div>
@@ -288,7 +305,7 @@ function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="text-center text-gray-600">
             <p className="mb-2">
-              Built with LangGraph, FastAPI, and OpenAI GPT-4
+              Built with LangGraph, FastAPI, and OpenAI GPT-3.5-Turbo
             </p>
             <p className="text-sm">
               by{' '}
