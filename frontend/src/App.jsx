@@ -104,57 +104,57 @@ function App() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
       {/* Header */}
-      <header className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900">
-                Job Application AI Agent
-              </h1>
-              <p className="text-gray-600 mt-1">
-                Analyze job descriptions and generate tailored applications with AI
-              </p>
-            </div>
-            <div className="text-sm text-gray-500">
-              Powered by GPT-4
+      <header className="bg-white shadow-md border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+          <div className="text-center space-y-4">
+            <h1 className="text-5xl md:text-6xl font-bold text-gray-900">
+              Job Application AI Agent
+            </h1>
+            <p className="text-xl text-gray-600">
+              Analyze job descriptions and generate tailored applications with AI
+            </p>
+            <div className="flex justify-center pt-2">
+              <div className="bg-blue-100 text-blue-800 px-6 py-3 rounded-lg font-semibold text-lg">
+                Powered by GPT-4
+              </div>
             </div>
           </div>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <main className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20">
         {/* Input Form */}
-        <div className="bg-white rounded-2xl shadow-xl p-8 mb-12">
-          <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="bg-white rounded-3xl shadow-2xl p-12 md:p-16 mb-24">
+          <form onSubmit={handleSubmit} className="space-y-12">
             {/* Job Description */}
             <div>
-              <label htmlFor="job-description" className="block text-sm font-semibold text-gray-700 mb-2">
+              <label htmlFor="job-description" className="block text-2xl font-bold text-gray-800 mb-6 text-center">
                 Job Description *
               </label>
               <textarea
                 id="job-description"
                 value={jobDescription}
                 onChange={(e) => setJobDescription(e.target.value)}
-                placeholder="Paste the full job description here (minimum 50 characters)..."
-                className="w-full h-48 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                placeholder="Paste the full job description here (minimum 50 characters)...&#10;&#10;Example:&#10;Senior Software Engineer&#10;Company XYZ&#10;&#10;We are seeking an experienced engineer with skills in..."
+                className="w-full h-72 px-8 py-6 text-lg border-2 border-gray-300 rounded-xl focus:ring-4 focus:ring-blue-300 focus:border-blue-500 transition-all resize-none"
                 disabled={loading}
               />
-              <p className="text-sm text-gray-500 mt-1">
-                {jobDescription.length} characters
+              <p className="text-lg text-gray-600 mt-4 font-medium text-center">
+                {jobDescription.length} characters {jobDescription.length >= 50 ? '✓' : `(${50 - jobDescription.length} more needed)`}
               </p>
             </div>
 
             {/* CV Upload */}
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
+              <label className="block text-2xl font-bold text-gray-800 mb-6 text-center">
                 Your CV/Resume (PDF) *
               </label>
 
               <div
-                className={`relative border-2 border-dashed rounded-lg p-8 text-center transition ${
+                className={`relative border-3 border-dashed rounded-xl p-20 text-center transition-all ${
                   dragActive
-                    ? 'border-blue-500 bg-blue-50'
-                    : 'border-gray-300 hover:border-gray-400'
+                    ? 'border-blue-500 bg-blue-50 scale-105'
+                    : 'border-gray-300 hover:border-blue-400 hover:bg-gray-50'
                 } ${loading ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
                 onDragEnter={handleDrag}
                 onDragLeave={handleDrag}
@@ -172,24 +172,24 @@ function App() {
                 />
 
                 {cvFile ? (
-                  <div className="flex items-center justify-center gap-3">
-                    <div className="bg-green-100 p-3 rounded-full">
-                      <FiUpload className="text-green-600 text-2xl" />
+                  <div className="flex flex-col items-center justify-center gap-6">
+                    <div className="bg-green-100 p-6 rounded-full">
+                      <FiUpload className="text-green-600 text-5xl" />
                     </div>
-                    <div className="text-left">
-                      <p className="font-medium text-gray-900">{cvFile.name}</p>
-                      <p className="text-sm text-gray-500">
-                        {(cvFile.size / 1024 / 1024).toFixed(2)} MB
+                    <div className="text-center">
+                      <p className="font-bold text-2xl text-gray-900 mb-2">{cvFile.name}</p>
+                      <p className="text-lg text-gray-600">
+                        {(cvFile.size / 1024 / 1024).toFixed(2)} MB • PDF Document ✓
                       </p>
                     </div>
                   </div>
                 ) : (
                   <div>
-                    <FiUpload className="text-gray-400 text-4xl mx-auto mb-3" />
-                    <p className="text-gray-700 font-medium mb-1">
+                    <FiUpload className="text-blue-400 text-7xl mx-auto mb-6" />
+                    <p className="text-2xl text-gray-800 font-bold mb-3">
                       Drop your PDF here or click to browse
                     </p>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-lg text-gray-500">
                       Supports PDF files up to 10MB
                     </p>
                   </div>
@@ -199,29 +199,29 @@ function App() {
 
             {/* Error Message */}
             {error && (
-              <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex items-start gap-3">
-                <FiAlertCircle className="text-red-600 text-xl flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-red-800 font-medium">Error</p>
-                  <p className="text-red-700 text-sm">{error}</p>
+              <div className="bg-red-50 border-2 border-red-300 rounded-xl p-8 flex items-start gap-4 animate-shake justify-center">
+                <FiAlertCircle className="text-red-600 text-3xl flex-shrink-0 mt-0.5" />
+                <div className="text-center">
+                  <p className="text-red-900 font-bold text-xl">Error</p>
+                  <p className="text-red-700 text-lg mt-2">{error}</p>
                 </div>
               </div>
             )}
 
             {/* Buttons */}
-            <div className="flex gap-4">
+            <div className="flex flex-col sm:flex-row gap-6 pt-8 justify-center">
               <button
                 type="submit"
                 disabled={loading}
-                className={`flex-1 flex items-center justify-center gap-2 bg-blue-600 text-white py-4 px-6 rounded-lg font-semibold text-lg transition ${
+                className={`flex-1 sm:flex-initial sm:min-w-[350px] flex items-center justify-center gap-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white py-6 px-10 rounded-xl font-bold text-2xl shadow-lg transition-all ${
                   loading
                     ? 'opacity-50 cursor-not-allowed'
-                    : 'hover:bg-blue-700 active:scale-95'
+                    : 'hover:from-blue-700 hover:to-blue-800 hover:shadow-xl active:scale-95 transform'
                 }`}
               >
                 {loading ? (
                   <>
-                    <FiLoader className="animate-spin text-xl" />
+                    <FiLoader className="animate-spin text-3xl" />
                     Analyzing... (15-30s)
                   </>
                 ) : (
@@ -235,7 +235,7 @@ function App() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="px-6 py-4 border-2 border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition"
+                  className="sm:w-auto sm:min-w-[200px] px-10 py-6 border-2 border-gray-300 text-gray-700 rounded-xl font-bold text-xl hover:bg-gray-100 hover:border-gray-400 transition-all"
                 >
                   Reset
                 </button>
@@ -246,10 +246,10 @@ function App() {
 
         {/* Results Section */}
         {results && (
-          <div id="results-section">
-            <div className="mb-6">
-              <h2 className="text-2xl font-bold text-gray-900">Analysis Results</h2>
-              <p className="text-gray-600">Here's your personalized application package</p>
+          <div id="results-section" className="animate-fadeIn">
+            <div className="mb-8 text-center">
+              <h2 className="text-4xl font-bold text-gray-900 mb-3">Analysis Results</h2>
+              <p className="text-xl text-gray-600">Here's your personalized application package</p>
             </div>
             <Results results={results} />
           </div>
