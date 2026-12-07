@@ -428,15 +428,13 @@ Generate multiple versions:
 
 Built by [Hammed Ogunrinola](https://linkedin.com/in/hammed-ogunrinola-b40303233)
 
-**This project was built as a portfolio piece while job hunting after redundancy.**
-
-If you're a recruiter: I built this in 4 hours. Imagine what I can do with your team! 😉
+This project was built as a portfolio piece while job hunting after redundancy.
 
 ---
 
 ## 📄 License
 
-MIT License - feel free to use for your own job search!
+MIT License (see [LICENSE](LICENSE)). Feel free to use it for your own job search.
 
 ---
 
@@ -454,9 +452,3 @@ MIT License - feel free to use for your own job search!
 - Email: hammedogunrinola2225@gmail.com
 - LinkedIn: [linkedin.com/in/hammed-ogunrinola-b40303233](https://linkedin.com/in/hammed-ogunrinola-b40303233)
 - GitHub: [github.com/monsieurmo6554](https://github.com/monsieurmo6554)
-
-**Currently seeking:** QA Engineer, SDET, Mobile Engineer, Full-Stack Engineer roles
-
----
-
-**Built in 4 hours. Saves 2 hours per application. ROI: Priceless.** 🚀
