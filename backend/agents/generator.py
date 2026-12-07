@@ -3,10 +3,17 @@ Agent 3: Application Generator
 Generates tailored cover letter, resume suggestions, and follow-up email.
 """
 
-import os
 import json
-from openai import OpenAI
 from models.schemas import ApplicationState
+from llm import chat, get_config, parse_json, record_failure, token_budget
+
+# Experiment "grounded": every claim about the candidate must point at CV text.
+GROUNDING_RULES = """
+Honesty rules (these override every guideline above):
+- Every statement about the candidate's skills, experience, employers, projects or numbers must be directly supported by the Candidate's Background text. Never invent metrics, tools, employers or results.
+- If the job asks for a skill the CV does not show, do not claim it. You may say the candidate is keen to learn it.
+- Add an "evidence" key to the JSON: a list of {"claim": "...", "cv_quote": "exact words copied from the CV"}, one for each factual claim about the candidate in the cover letter. If you cannot quote the CV for a claim, remove the claim from the letter.
+"""
 
 
 def generate_application(state: ApplicationState) -> ApplicationState:
@@ -27,17 +34,20 @@ def generate_application(state: ApplicationState) -> ApplicationState:
     projects_to_highlight = state.get("projects_to_highlight", [])
     strengths = state.get("strengths", [])
     match_score = state.get("match_score", 0)
-    
-    # Create client here to ensure API key is loaded
-    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+    config = get_config(state)
+    materials_text = ""
+    # Original design cut the job ad to 1,500 and the CV to 2,000 characters.
+    job_text = job_description if config["fix_inputs"] else job_description[:1500]
+    cv_shown = cv_text if config["fix_inputs"] else cv_text[:2000]
+    grounding = GROUNDING_RULES if config["grounded"] else ""
 
     prompt = f"""You are an expert career coach helping a candidate apply for a job.
 
 Job Description:
-{job_description[:1500]}
+{job_text}
 
 Candidate's Background:
-{cv_text[:2000]}
+{cv_shown}
 
 Match Analysis:
 - Match Score: {match_score}%
@@ -64,38 +74,27 @@ Guidelines:
 - Use ATS keywords naturally
 - Keep tone professional but warm
 - Show genuine interest in the role
-"""
+{grounding}"""
 
     try:
-        response = client.chat.completions.create(
-            model="gpt-3.5-turbo",
-            messages=[
-                {"role": "system", "content": "You are an expert career coach creating tailored application materials. Always respond with valid JSON."},
-                {"role": "user", "content": prompt}
-            ],
-            temperature=0.7,
-            max_tokens=2000,
+        materials_text = chat(
+            "You are an expert career coach creating tailored application materials. Always respond with valid JSON.",
+            prompt,
+            model=config["model"],
+            max_tokens=token_budget(config, 3000 if config["grounded"] else 2000),
         )
-
-        # Parse the JSON response
-        materials_text = response.choices[0].message.content.strip()
-
-        # Remove markdown code blocks if present
-        if materials_text.startswith("```json"):
-            materials_text = materials_text[7:-3].strip()
-        elif materials_text.startswith("```"):
-            materials_text = materials_text[3:-3].strip()
-
-        materials = json.loads(materials_text)
+        materials = parse_json(materials_text, tolerant=config["fix_parsing"])
 
         # Update state with generated materials
         state["cover_letter"] = materials.get("cover_letter", "Unable to generate cover letter")
         state["resume_suggestions"] = materials.get("resume_suggestions", [])
         state["follow_up_email"] = materials.get("follow_up_email", "Unable to generate follow-up email")
+        state["evidence"] = materials.get("evidence", [])
 
         print(f"✅ Agent 3 (Generator): Created cover letter ({len(state['cover_letter'])} chars), {len(state['resume_suggestions'])} suggestions")
 
     except json.JSONDecodeError as e:
+        record_failure(state, "generator", e)
         print(f"❌ JSON parsing error in Agent 3: {e}")
         print(f"Response was: {materials_text}")
         # Provide fallback values
@@ -104,6 +103,7 @@ Guidelines:
         state["follow_up_email"] = "Unable to generate follow-up email"
 
     except Exception as e:
+        record_failure(state, "generator", e)
         print(f"❌ Error in Agent 3 (Generator): {e}")
         # Provide fallback values
         state["cover_letter"] = f"Error generating cover letter: {str(e)}"

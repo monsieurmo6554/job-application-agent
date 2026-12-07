@@ -1,0 +1,3 @@
+-r ../requirements.txt
+inspect_ai>=0.3.290
+pytest>=8.0

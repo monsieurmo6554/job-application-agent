@@ -1,6 +1,6 @@
 """
 Quick test script to verify the agent works
-Run this after setting up your OpenAI API key
+Run this after setting up your Anthropic API key
 """
 
 import os
@@ -10,13 +10,13 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Check if API key is set
-if not os.getenv("OPENAI_API_KEY"):
-    print("❌ ERROR: OPENAI_API_KEY not found in .env file")
+if not os.getenv("ANTHROPIC_API_KEY"):
+    print("❌ ERROR: ANTHROPIC_API_KEY not found in .env file")
     print("\n👉 Create a .env file with:")
-    print("   OPENAI_API_KEY=your-key-here")
+    print("   ANTHROPIC_API_KEY=your-key-here")
     exit(1)
 
-print("✅ OpenAI API key found")
+print("✅ Anthropic API key found")
 
 # Import the workflow
 from services.workflow import application_agent
@@ -139,7 +139,7 @@ try:
 except Exception as e:
     print(f"\n❌ ERROR: {e}")
     print("\n🔧 Troubleshooting:")
-    print("   1. Check your OpenAI API key is valid")
+    print("   1. Check your Anthropic API key is valid")
     print("   2. Ensure you have API credits")
     print("   3. Check your internet connection")
-    print("   4. Try running again (GPT-4 can be slow)")
+    print("   4. Try running again")

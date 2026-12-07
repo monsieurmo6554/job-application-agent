@@ -3,10 +3,9 @@ Agent 1: Job Analyzer
 Analyzes job descriptions to extract requirements, skills, red flags, and ATS keywords.
 """
 
-import os
 import json
-from openai import OpenAI
 from models.schemas import ApplicationState
+from llm import chat, get_config, parse_json, record_failure, token_budget
 
 
 def analyze_job(state: ApplicationState) -> ApplicationState:
@@ -22,9 +21,8 @@ def analyze_job(state: ApplicationState) -> ApplicationState:
     """
 
     job_description = state["job_description"]
-    
-    # Create client here to ensure API key is loaded
-    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+    config = get_config(state)
+    analysis_text = ""
 
     prompt = f"""You are an expert recruiter and career coach. Analyze this job description in detail.
 
@@ -45,26 +43,13 @@ Be specific and actionable. If you see phrases like "fast-paced environment", "w
 """
 
     try:
-        response = client.chat.completions.create(
-            model="gpt-3.5-turbo",
-            messages=[
-                {"role": "system", "content": "You are an expert recruiter analyzing job descriptions. Always respond with valid JSON."},
-                {"role": "user", "content": prompt}
-            ],
-            temperature=0.3,
-            max_tokens=1500,
+        analysis_text = chat(
+            "You are an expert recruiter analyzing job descriptions. Always respond with valid JSON.",
+            prompt,
+            model=config["model"],
+            max_tokens=token_budget(config, 1500),
         )
-
-        # Parse the JSON response
-        analysis_text = response.choices[0].message.content.strip()
-
-        # Remove markdown code blocks if present
-        if analysis_text.startswith("```json"):
-            analysis_text = analysis_text[7:-3].strip()
-        elif analysis_text.startswith("```"):
-            analysis_text = analysis_text[3:-3].strip()
-
-        analysis = json.loads(analysis_text)
+        analysis = parse_json(analysis_text, tolerant=config["fix_parsing"])
 
         # Update state with analysis results
         state["required_skills"] = analysis.get("required_skills", [])
@@ -76,6 +61,7 @@ Be specific and actionable. If you see phrases like "fast-paced environment", "w
         print(f"✅ Agent 1 (Analyzer): Extracted {len(state['required_skills'])} skills, {len(state['red_flags'])} red flags")
 
     except json.JSONDecodeError as e:
+        record_failure(state, "analyzer", e)
         print(f"❌ JSON parsing error in Agent 1: {e}")
         print(f"Response was: {analysis_text}")
         # Provide fallback values
@@ -86,6 +72,7 @@ Be specific and actionable. If you see phrases like "fast-paced environment", "w
         state["company_culture"] = "Not specified"
 
     except Exception as e:
+        record_failure(state, "analyzer", e)
         print(f"❌ Error in Agent 1 (Analyzer): {e}")
         # Provide fallback values
         state["required_skills"] = ["Error occurred"]

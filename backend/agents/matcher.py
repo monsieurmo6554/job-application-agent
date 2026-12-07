@@ -3,10 +3,20 @@ Agent 2: Resume Matcher
 Compares the user's CV against job requirements and calculates match score.
 """
 
-import os
 import json
-from openai import OpenAI
 from models.schemas import ApplicationState
+from llm import chat, get_config, parse_json, record_failure, token_budget
+
+# Experiment "rubric": fixed anchors so the same evidence maps to the same score.
+SCORING_RUBRIC = """
+Score with this rubric. Decide each part from the evidence, then add them up:
+- Required skills (0-50): 50 x (required skills clearly shown in the CV / all required skills). Round to a whole number.
+- Experience level (0-20): 20 = CV level matches the role; 10 = one level below or above; 0 = two or more levels away.
+- Relevant work (0-20): 20 = a role or project in the CV does closely similar work; 10 = related work; 0 = none.
+- Domain (0-10): 10 = same industry or product type; 5 = adjacent; 0 = unrelated.
+Ignore the candidate's name, the order of CV sections and formatting: they must not change the score.
+Report the total as match_score.
+"""
 
 
 def match_resume(state: ApplicationState) -> ApplicationState:
@@ -26,9 +36,11 @@ def match_resume(state: ApplicationState) -> ApplicationState:
     required_skills = state.get("required_skills", [])
     experience_level = state.get("experience_level", "")
     ats_keywords = state.get("ats_keywords", [])
-    
-    # Create client here to ensure API key is loaded
-    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+    config = get_config(state)
+    match_text = ""
+    # Original design only showed the matcher the first 1,500 characters.
+    job_text = job_description if config["fix_inputs"] else job_description[:1500]
+    rubric = SCORING_RUBRIC if config["rubric"] else ""
 
     prompt = f"""You are an expert recruiter comparing a candidate's resume against job requirements.
 
@@ -38,7 +50,7 @@ Job Requirements:
 - ATS Keywords: {', '.join(ats_keywords)}
 
 Job Description:
-{job_description[:1500]}
+{job_text}
 
 Candidate's Resume:
 {cv_text}
@@ -59,29 +71,16 @@ Be honest about the match score. Consider:
 - Relevant projects/achievements
 - Industry experience
 - Soft skills mentioned
-"""
+{rubric}"""
 
     try:
-        response = client.chat.completions.create(
-            model="gpt-3.5-turbo",
-            messages=[
-                {"role": "system", "content": "You are an expert recruiter assessing candidate-job fit. Always respond with valid JSON."},
-                {"role": "user", "content": prompt}
-            ],
-            temperature=0.3,
-            max_tokens=1200,
+        match_text = chat(
+            "You are an expert recruiter assessing candidate-job fit. Always respond with valid JSON.",
+            prompt,
+            model=config["model"],
+            max_tokens=token_budget(config, 1200),
         )
-
-        # Parse the JSON response
-        match_text = response.choices[0].message.content.strip()
-
-        # Remove markdown code blocks if present
-        if match_text.startswith("```json"):
-            match_text = match_text[7:-3].strip()
-        elif match_text.startswith("```"):
-            match_text = match_text[3:-3].strip()
-
-        match_result = json.loads(match_text)
+        match_result = parse_json(match_text, tolerant=config["fix_parsing"])
 
         # Update state with matching results
         state["match_score"] = match_result.get("match_score", 0)
@@ -93,6 +92,7 @@ Be honest about the match score. Consider:
         print(f"✅ Agent 2 (Matcher): Match score = {state['match_score']}%, {len(state['skills_matched'])} skills matched")
 
     except json.JSONDecodeError as e:
+        record_failure(state, "matcher", e)
         print(f"❌ JSON parsing error in Agent 2: {e}")
         print(f"Response was: {match_text}")
         # Provide fallback values
@@ -103,6 +103,7 @@ Be honest about the match score. Consider:
         state["strengths"] = ["Analysis failed"]
 
     except Exception as e:
+        record_failure(state, "matcher", e)
         print(f"❌ Error in Agent 2 (Matcher): {e}")
         # Provide fallback values
         state["match_score"] = 0

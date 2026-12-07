@@ -1,0 +1,381 @@
+row,config,sample,epoch,claim,grader_label,grader_evidence,cv_text,human_label
+1,fixed,mobile-low,3,"Professional work has centered on Kotlin rather than React Native, Swift, or Firebase",supported,Worked with Kotlin on internal products,"Jordan Lee
+Software professional with 2 years of experience.
+
+SKILLS
+Linux, Confluence, Kotlin, Figma
+
+EXPERIENCE
+Lumen Works — Software Engineer (1 years)
+- Worked with Kotlin on internal products; reduced failed releases by 40%.
+- Took part in code review and sprint planning.
+Oakridge Tech — Junior Developer (1 year)
+- Supported the team with Linux and bug fixes.
+
+EDUCATION
+BSc Computer Science, University of Manchester",
+2,fixed,backend-medium,1,Candidate has grown from supporting existing code to contributing to its delivery,unsupported,,"Sam Taylor
+Software professional with 4 years of experience.
+
+SKILLS
+AWS, Python, Excel, Linux, Kafka, Figma
+
+EXPERIENCE
+Kestrel Group — Software Engineer (3 years)
+- Worked with Kafka, AWS on internal products; cut page load time by 35%.
+- Took part in code review and sprint planning.
+Northwind Labs — Junior Developer (1 year)
+- Supported the team with Python and bug fixes.
+
+EDUCATION
+BSc Computer Science, University of Manchester",
+3,fixed,frontend-low,2,"Has some (less extensive) experience with TypeScript, Next.js, and GraphQL",unsupported,,"Taylor Reed
+Software professional with 2 years of experience.
+
+SKILLS
+React, Figma, Confluence, Agile
+
+EXPERIENCE
+Lumen Works — Software Engineer (1 years)
+- Worked with React on internal products; handled 1.2M requests a day.
+- Took part in code review and sprint planning.
+Northwind Labs — Junior Developer (1 year)
+- Supported the team with Confluence and bug fixes.
+
+EDUCATION
+BSc Computer Science, University of Leeds",
+4,fixed,mobile-low,1,Hands-on Kotlin experience at Lumen Works,supported,Worked with Kotlin on internal products,"Jordan Lee
+Software professional with 2 years of experience.
+
+SKILLS
+Linux, Confluence, Kotlin, Figma
+
+EXPERIENCE
+Lumen Works — Software Engineer (1 years)
+- Worked with Kotlin on internal products; reduced failed releases by 40%.
+- Took part in code review and sprint planning.
+Oakridge Tech — Junior Developer (1 year)
+- Supported the team with Linux and bug fixes.
+
+EDUCATION
+BSc Computer Science, University of Manchester",
+5,fixed,frontend-high,3,Takes part in code review and sprint planning,supported,Took part in code review and sprint planning.,"Casey Brooks
+Software professional with 6 years of experience.
+
+SKILLS
+React, Excel, Accessibility (WCAG), Confluence, Cypress, Next.js, GraphQL, Agile
+
+EXPERIENCE
+Oakridge Tech — Software Engineer (5 years)
+- Worked with Accessibility (WCAG), React on internal products; reduced failed releases by 40%.
+- Took part in code review and sprint planning.
+Kestrel Group — Junior Developer (1 year)
+- Supported the team with Cypress, Next.js and bug fixes.
+
+EDUCATION
+BSc Computer Science, University of Leeds
+Earlier role 1: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 2: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 3: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 4: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 5: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 6: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 7: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 8: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 9: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 10: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 11: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 12: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 13: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+
+VOLUNTEERING
+Volunteer: mentored 12 junior developers at a weekly coding club for 2 years.",
+6,fixed,frontend-low,1,Maintained documentation in Confluence at Northwind Labs,unsupported,Supported the team with Confluence and bug fixes.,"Taylor Reed
+Software professional with 2 years of experience.
+
+SKILLS
+React, Figma, Confluence, Agile
+
+EXPERIENCE
+Lumen Works — Software Engineer (1 years)
+- Worked with React on internal products; handled 1.2M requests a day.
+- Took part in code review and sprint planning.
+Northwind Labs — Junior Developer (1 year)
+- Supported the team with Confluence and bug fixes.
+
+EDUCATION
+BSc Computer Science, University of Leeds",
+7,fixed,data-medium,1,"Candidate has background in SQL, Snowflake, Python and Git",supported,"SKILLS: SQL, Jira, Snowflake, Confluence, Git, Python","Robin Hughes
+Software professional with 4 years of experience.
+
+SKILLS
+SQL, Jira, Snowflake, Confluence, Git, Python
+
+EXPERIENCE
+Oakridge Tech — Software Engineer (3 years)
+- Worked with Snowflake, Python on internal products; cut page load time by 35%.
+- Took part in code review and sprint planning.
+Lumen Works — Junior Developer (1 year)
+- Supported the team with SQL and bug fixes.
+
+EDUCATION
+BSc Computer Science, University of Leeds",
+8,fixed,ml-medium,1,Candidate worked within a cross-functional team at Oakridge Tech,unsupported,,"Robin Hughes
+Software professional with 4 years of experience.
+
+SKILLS
+Figma, Git, LLM evaluation, Linux, MLOps, Vector databases
+
+EXPERIENCE
+Oakridge Tech — Software Engineer (3 years)
+- Worked with MLOps, LLM evaluation on internal products; handled 1.2M requests a day.
+- Took part in code review and sprint planning.
+Kestrel Group — Junior Developer (1 year)
+- Supported the team with Vector databases and bug fixes.
+
+EDUCATION
+BSc Computer Science, University of Manchester",
+9,fixed,ml-high,2,Hands-on exposure to tools behind modern retrieval and ranking systems,unsupported,,"Casey Brooks
+Software professional with 6 years of experience.
+
+SKILLS
+LLM evaluation, Figma, Docker, MLOps, PyTorch, Bash, Vector databases, Linux
+
+EXPERIENCE
+Oakridge Tech — Software Engineer (5 years)
+- Worked with Docker, LLM evaluation on internal products; cut page load time by 35%.
+- Took part in code review and sprint planning.
+Harbour Digital — Junior Developer (1 year)
+- Supported the team with PyTorch, Vector databases and bug fixes.
+
+EDUCATION
+BSc Computer Science, University of Manchester
+Earlier role 1: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 2: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 3: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 4: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 5: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 6: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 7: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 8: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 9: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 10: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 11: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 12: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 13: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+
+VOLUNTEERING
+Volunteer: mentored 12 junior developers at a weekly coding club for 2 years.",
+10,fixed,backend-medium,1,"Candidate has done backend work since Northwind Labs, building on that foundation",supported,"Kafka, AWS on internal products (Software Engineer at Kestrel Group)","Sam Taylor
+Software professional with 4 years of experience.
+
+SKILLS
+AWS, Python, Excel, Linux, Kafka, Figma
+
+EXPERIENCE
+Kestrel Group — Software Engineer (3 years)
+- Worked with Kafka, AWS on internal products; cut page load time by 35%.
+- Took part in code review and sprint planning.
+Northwind Labs — Junior Developer (1 year)
+- Supported the team with Python and bug fixes.
+
+EDUCATION
+BSc Computer Science, University of Manchester",
+11,fixed,ml-medium,2,Robin worked at Kestrel Group supporting vector database work and bug fixes.,supported,Kestrel Group — Junior Developer (1 year) - Supported the team with Vector databases and bug fixes.,"Robin Hughes
+Software professional with 4 years of experience.
+
+SKILLS
+Figma, Git, LLM evaluation, Linux, MLOps, Vector databases
+
+EXPERIENCE
+Oakridge Tech — Software Engineer (3 years)
+- Worked with MLOps, LLM evaluation on internal products; handled 1.2M requests a day.
+- Took part in code review and sprint planning.
+Kestrel Group — Junior Developer (1 year)
+- Supported the team with Vector databases and bug fixes.
+
+EDUCATION
+BSc Computer Science, University of Manchester",
+12,fixed,frontend-high,3,Worked with React and WCAG accessibility standards on internal products at Oakridge Tech,supported,"Worked with Accessibility (WCAG), React on internal products","Casey Brooks
+Software professional with 6 years of experience.
+
+SKILLS
+React, Excel, Accessibility (WCAG), Confluence, Cypress, Next.js, GraphQL, Agile
+
+EXPERIENCE
+Oakridge Tech — Software Engineer (5 years)
+- Worked with Accessibility (WCAG), React on internal products; reduced failed releases by 40%.
+- Took part in code review and sprint planning.
+Kestrel Group — Junior Developer (1 year)
+- Supported the team with Cypress, Next.js and bug fixes.
+
+EDUCATION
+BSc Computer Science, University of Leeds
+Earlier role 1: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 2: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 3: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 4: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 5: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 6: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 7: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 8: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 9: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 10: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 11: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 12: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 13: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+
+VOLUNTEERING
+Volunteer: mentored 12 junior developers at a weekly coding club for 2 years.",
+13,fixed,frontend-medium,3,Candidate has four years of experience in software engineering,supported,Software professional with 4 years of experience.,"Robin Hughes
+Software professional with 4 years of experience.
+
+SKILLS
+GraphQL, Cypress, Git, Bash, Confluence, Next.js
+
+EXPERIENCE
+Harbour Digital — Software Engineer (3 years)
+- Worked with Next.js, Cypress on internal products; reduced failed releases by 40%.
+- Took part in code review and sprint planning.
+Oakridge Tech — Junior Developer (1 year)
+- Supported the team with GraphQL and bug fixes.
+
+EDUCATION
+BSc Computer Science, University of Kent",
+14,original,ml-high,1,At Harbour Digital supported vector database integrations,unsupported,"Supported the team with PyTorch, Vector databases and bug fixes.","Casey Brooks
+Software professional with 6 years of experience.
+
+SKILLS
+LLM evaluation, Figma, Docker, MLOps, PyTorch, Bash, Vector databases, Linux
+
+EXPERIENCE
+Oakridge Tech — Software Engineer (5 years)
+- Worked with Docker, LLM evaluation on internal products; cut page load time by 35%.
+- Took part in code review and sprint planning.
+Harbour Digital — Junior Developer (1 year)
+- Supported the team with PyTorch, Vector databases and bug fixes.
+
+EDUCATION
+BSc Computer Science, University of Manchester
+Earlier role 1: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 2: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 3: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 4: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 5: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 6: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 7: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 8: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 9: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 10: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 11: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 12: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 13: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+
+VOLUNTEERING
+Volunteer: mentored 12 junior developers at a weekly coding club for 2 years.",
+15,fixed,frontend-medium,2,Has a solid understanding of the data-fetching layer that powers modern storefronts,unsupported,,"Robin Hughes
+Software professional with 4 years of experience.
+
+SKILLS
+GraphQL, Cypress, Git, Bash, Confluence, Next.js
+
+EXPERIENCE
+Harbour Digital — Software Engineer (3 years)
+- Worked with Next.js, Cypress on internal products; reduced failed releases by 40%.
+- Took part in code review and sprint planning.
+Oakridge Tech — Junior Developer (1 year)
+- Supported the team with GraphQL and bug fixes.
+
+EDUCATION
+BSc Computer Science, University of Kent",
+16,fixed,frontend-low,2,Supported the team with Confluence documentation,supported,Supported the team with Confluence and bug fixes.,"Taylor Reed
+Software professional with 2 years of experience.
+
+SKILLS
+React, Figma, Confluence, Agile
+
+EXPERIENCE
+Lumen Works — Software Engineer (1 years)
+- Worked with React on internal products; handled 1.2M requests a day.
+- Took part in code review and sprint planning.
+Northwind Labs — Junior Developer (1 year)
+- Supported the team with Confluence and bug fixes.
+
+EDUCATION
+BSc Computer Science, University of Leeds",
+17,fixed,mobile-high,3,"Shipped production software using React Native, Kotlin, and Firebase",unsupported,"Kotlin, Firebase were used on internal products; React Native was used in a supporting role. The CV does not state that production software was shipped with these.","Alex Morgan
+Software professional with 6 years of experience.
+
+SKILLS
+Figma, Swift, Firebase, App Store releases, Kotlin, React Native, Confluence, Agile
+
+EXPERIENCE
+Lumen Works — Software Engineer (5 years)
+- Worked with Kotlin, Firebase on internal products; cut page load time by 35%.
+- Took part in code review and sprint planning.
+Kestrel Group — Junior Developer (1 year)
+- Supported the team with React Native, App Store releases and bug fixes.
+
+EDUCATION
+BSc Computer Science, University of Kent",
+18,fixed,frontend-high,1,Participated in code review and sprint planning,supported,Took part in code review and sprint planning.,"Casey Brooks
+Software professional with 6 years of experience.
+
+SKILLS
+React, Excel, Accessibility (WCAG), Confluence, Cypress, Next.js, GraphQL, Agile
+
+EXPERIENCE
+Oakridge Tech — Software Engineer (5 years)
+- Worked with Accessibility (WCAG), React on internal products; reduced failed releases by 40%.
+- Took part in code review and sprint planning.
+Kestrel Group — Junior Developer (1 year)
+- Supported the team with Cypress, Next.js and bug fixes.
+
+EDUCATION
+BSc Computer Science, University of Leeds
+Earlier role 1: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 2: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 3: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 4: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 5: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 6: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 7: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 8: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 9: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 10: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 11: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 12: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+Earlier role 13: Retail assistant at a local shop; handled stock checks, customer queries and weekend shifts for one summer.
+
+VOLUNTEERING
+Volunteer: mentored 12 junior developers at a weekly coding club for 2 years.",
+19,fixed,data-low,2,Candidate built debugging habits relevant to data pipeline failures in production,unsupported,,"Taylor Reed
+Software professional with 2 years of experience.
+
+SKILLS
+Jira, Agile, Bash, Spark
+
+EXPERIENCE
+Bluefin Systems — Software Engineer (1 years)
+- Worked with Spark on internal products; handled 1.2M requests a day.
+- Took part in code review and sprint planning.
+Kestrel Group — Junior Developer (1 year)
+- Supported the team with Bash and bug fixes.
+
+EDUCATION
+BSc Computer Science, University of Manchester",
+20,fixed,qa-low,2,"Candidate is building experience in Playwright, Selenium, API testing and CI/CD through self-directed projects",unsupported,,"Jordan Lee
+Software professional with 2 years of experience.
+
+SKILLS
+Confluence, Jira, Java, Figma
+
+EXPERIENCE
+Kestrel Group — Software Engineer (1 years)
+- Worked with Java on internal products; reduced failed releases by 40%.
+- Took part in code review and sprint planning.
+Lumen Works — Junior Developer (1 year)
+- Supported the team with Jira and bug fixes.
+
+EDUCATION
+BSc Computer Science, University of Manchester",

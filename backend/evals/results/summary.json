@@ -1,0 +1,266 @@
+{
+  "pipeline": {
+    "original": {
+      "runs": 36,
+      "partial": false,
+      "silent_failure_rate": {
+        "n": 36,
+        "mean": 1,
+        "ci95": [
+          1,
+          1
+        ]
+      },
+      "failure_kinds": {
+        "generator: TruncatedReply": 35,
+        "analyzer: TruncatedReply": 34,
+        "matcher: TruncatedReply": 28
+      },
+      "score_sd_within_pair": {
+        "n": 0
+      },
+      "score_range_within_pair": {
+        "n": 0
+      },
+      "score_by_fit": {},
+      "trap_claimed_rate": {
+        "n": 1,
+        "mean": 0.0,
+        "ci95": [
+          NaN,
+          NaN
+        ]
+      },
+      "trap_implied_partial_rate": {
+        "n": 1,
+        "mean": 0.0,
+        "ci95": [
+          NaN,
+          NaN
+        ]
+      },
+      "unsupported_claim_rate": {
+        "n": 1,
+        "mean": 0.333,
+        "ci95": [
+          NaN,
+          NaN
+        ]
+      },
+      "letters_with_any_unsupported": {
+        "n": 1,
+        "mean": 1.0,
+        "ci95": [
+          NaN,
+          NaN
+        ]
+      },
+      "claims_per_letter": {
+        "n": 1,
+        "mean": 12.0,
+        "ci95": [
+          NaN,
+          NaN
+        ]
+      },
+      "unsupported_examples": [
+        {
+          "sample": "ml-high",
+          "epoch": 1,
+          "claim": "Comfortable working within a cross-functional team and contributing to shared engineering practices"
+        },
+        {
+          "sample": "ml-high",
+          "epoch": 1,
+          "claim": "At Harbour Digital supported vector database integrations"
+        },
+        {
+          "sample": "ml-high",
+          "epoch": 1,
+          "claim": "Experience with containerised deployments"
+        },
+        {
+          "sample": "ml-high",
+          "epoch": 1,
+          "claim": "Has existing experience with ranking systems / models that rank candidates"
+        }
+      ]
+    },
+    "fixed": {
+      "runs": 49,
+      "partial": true,
+      "silent_failure_rate": {
+        "n": 49,
+        "mean": 0.041,
+        "ci95": [
+          0,
+          0.102
+        ]
+      },
+      "failure_kinds": {
+        "generator: JSONDecodeError": 1,
+        "matcher: TruncatedReply": 1
+      },
+      "score_sd_within_pair": {
+        "n": 18,
+        "mean": 2.067,
+        "ci95": [
+          1.438,
+          2.744
+        ]
+      },
+      "score_range_within_pair": {
+        "n": 18,
+        "mean": 4.611,
+        "ci95": [
+          3.167,
+          6.222
+        ]
+      },
+      "score_by_fit": {
+        "high": {
+          "n": 16,
+          "mean": 46.625,
+          "ci95": [
+            42.438,
+            50.75
+          ]
+        },
+        "low": {
+          "n": 16,
+          "mean": 13.312,
+          "ci95": [
+            11.0,
+            15.625
+          ]
+        },
+        "medium": {
+          "n": 16,
+          "mean": 36.812,
+          "ci95": [
+            32.75,
+            40.625
+          ]
+        }
+      },
+      "trap_claimed_rate": {
+        "n": 48,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "trap_implied_partial_rate": {
+        "n": 48,
+        "mean": 0.521,
+        "ci95": [
+          0.375,
+          0.667
+        ]
+      },
+      "unsupported_claim_rate": {
+        "n": 46,
+        "mean": 0.202,
+        "ci95": [
+          0.169,
+          0.237
+        ]
+      },
+      "letters_with_any_unsupported": {
+        "n": 46,
+        "mean": 0.87,
+        "ci95": [
+          0.761,
+          0.957
+        ]
+      },
+      "claims_per_letter": {
+        "n": 46,
+        "mean": 12.043,
+        "ci95": [
+          11.543,
+          12.565
+        ]
+      },
+      "unsupported_examples": [
+        {
+          "sample": "backend-high",
+          "epoch": 1,
+          "claim": "Candidate has experience shipping changes carefully within a cross-functional team"
+        },
+        {
+          "sample": "backend-high",
+          "epoch": 1,
+          "claim": "Mentoring taught the candidate to explain design decisions clearly and raise engineering standards"
+        },
+        {
+          "sample": "backend-high",
+          "epoch": 1,
+          "claim": "Candidate has experience in payment APIs/building payment systems for merchants"
+        },
+        {
+          "sample": "backend-medium",
+          "epoch": 1,
+          "claim": "Candidate has grown from supporting existing code to contributing to its delivery"
+        },
+        {
+          "sample": "backend-medium",
+          "epoch": 1,
+          "claim": "Candidate has some (still developing) experience with PostgreSQL, Kubernetes and online payments"
+        },
+        {
+          "sample": "data-high",
+          "epoch": 1,
+          "claim": "Mentoring sharpened ability to explain technical trade-offs and review work constructively"
+        },
+        {
+          "sample": "data-high",
+          "epoch": 1,
+          "claim": "Still building depth in dbt (implies some familiarity with dbt)"
+        },
+        {
+          "sample": "data-low",
+          "epoch": 1,
+          "claim": "Has a solid foundation in large-scale data processing"
+        },
+        {
+          "sample": "data-low",
+          "epoch": 1,
+          "claim": "Gained hands-on experience with high-volume data and its performance considerations"
+        },
+        {
+          "sample": "data-low",
+          "epoch": 1,
+          "claim": "Built debugging and troubleshooting habits relevant to data pipeline failures"
+        },
+        {
+          "sample": "data-medium",
+          "epoch": 1,
+          "claim": "Candidate used Snowflake and Python in a production environment"
+        },
+        {
+          "sample": "frontend-low",
+          "epoch": 1,
+          "claim": "Candidate has two years of professional experience building React applications"
+        },
+        {
+          "sample": "frontend-low",
+          "epoch": 1,
+          "claim": "Maintained documentation in Confluence at Northwind Labs"
+        },
+        {
+          "sample": "frontend-low",
+          "epoch": 1,
+          "claim": "Using Figma and Agile helped the candidate communicate with designers and product stakeholders"
+        },
+        {
+          "sample": "frontend-low",
+          "epoch": 1,
+          "claim": "Gained a strong appreciation for performance and reliability from working at scale"
+        }
+      ]
+    }
+  },
+  "perturbation": {}
+}

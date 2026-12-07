@@ -28,6 +28,11 @@ class ApplicationState(TypedDict):
     resume_suggestions: List[str]
     follow_up_email: str
 
+    # Run settings and bookkeeping (used by the evaluation suite)
+    config: dict           # model + experiment switches, see llm.DEFAULT_CONFIG
+    failures: List[str]    # agents that fell back to default values, and why
+    evidence: List[dict]   # claim -> CV quote pairs (grounded generator only)
+
 
 # API Request/Response models
 class AnalyzeRequest(BaseModel):

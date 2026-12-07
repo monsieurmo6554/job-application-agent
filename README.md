@@ -2,7 +2,18 @@
 
 🤖 **Multi-agent system that analyzes job descriptions and generates tailored applications**
 
-Built with LangGraph, FastAPI, and OpenAI GPT-4.
+Built with LangGraph, FastAPI and Claude, plus an [evaluation suite](backend/evals/README.md) (Inspect AI) that measures how often the agents invent claims and how consistent their scores are.
+
+---
+
+## 🔬 Evaluation: how reliable is it?
+
+The repo includes an evaluation suite built on [Inspect AI](https://inspect.aisi.org.uk/) ([`backend/evals`](backend/evals/README.md)). It runs the real pipeline on synthetic CV/job pairs with known answers. Headline findings ([full write-up](backend/evals/FINDINGS.md)):
+
+- **Silent failures:** with the original token limits, 100% of runs on Claude had an agent cut off mid-JSON. The agent fell back to defaults while the API still returned `200 OK`. After the fix: 4%.
+- **Invented claims:** an AI grader judged 20% of factual claims in the cover letters unsupported by the CV, and 87% of letters had at least one.
+- **Implied experience:** the letters never claimed a skill the CV deliberately lacked outright, but 52% implied partial experience with it ("my Playwright experience is still developing").
+- **Score consistency:** about 2 points SD between repeat runs, in the right order, but compressed: strong matches average under 50/100.
 
 ---
 
@@ -46,7 +57,7 @@ Job Description + Your CV
 
 - Python 3.9+
 - Node.js 18+
-- OpenAI API key ([Get one here](https://platform.openai.com/api-keys))
+- Anthropic API key ([Get one here](https://platform.claude.com))
 
 ### Installation
 
@@ -71,8 +82,8 @@ pip install -r requirements.txt
 # Create .env file
 cp .env.example .env
 
-# Edit .env and add your OpenAI API key
-# OPENAI_API_KEY=your-key-here
+# Edit .env and add your Anthropic API key
+# ANTHROPIC_API_KEY=your-key-here
 ```
 
 3. **Set up frontend:**
@@ -245,7 +256,7 @@ class ApplicationState(TypedDict):
 **Input:** Job description
 **Output:** Required skills, experience level, red flags, ATS keywords
 
-Uses GPT-4 to extract structured data from unstructured job postings.
+Uses Claude to extract structured data from unstructured job postings.
 
 ### Agent 2: Resume Matcher
 
@@ -263,47 +274,19 @@ Generates personalized application materials using insights from both previous a
 
 ---
 
-## 💰 Cost Estimation
-
-**Using GPT-4:**
-
-| Agent | Tokens (avg) | Cost per run |
-|-------|--------------|--------------|
-| Job Analyzer | ~1,500 | $0.045 |
-| Resume Matcher | ~1,200 | $0.036 |
-| Application Generator | ~2,000 | $0.060 |
-| **Total per application** | **~4,700** | **~$0.14** |
-
-**For 50 job applications:** ~$7
-**For 100 job applications:** ~$14
-
-**Tip:** Switch to GPT-3.5-Turbo for 10x cost savings (change `model="gpt-4"` to `model="gpt-3.5-turbo"` in agent files). Cost drops to ~$0.005 per application.
-
----
-
 ## 🔧 Configuration
 
 ### Environment Variables
 
 ```bash
-# .env file
-OPENAI_API_KEY=your-openai-api-key-here
+# backend/.env
+ANTHROPIC_API_KEY=your-anthropic-api-key-here
+# JAA_MODEL=claude-haiku-5-5     # optional: model used by all three agents
 ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173
 ```
 
-### Model Selection
-
-To use GPT-3.5 instead of GPT-4 (cheaper but slightly lower quality):
-
-Edit `agents/analyzer.py`, `agents/matcher.py`, `agents/generator.py`:
-
-```python
-# Change this:
-response = client.chat.completions.create(
-    model="gpt-4",  # ← Change to "gpt-3.5-turbo"
-    ...
-)
-```
+All model calls go through `backend/llm.py`. The agents run on Claude (default `claude-haiku-5-5`).
+The project originally ran on OpenAI `gpt-3.5-turbo`; it was moved to Claude when the evaluation suite was added.
 
 ---
 
@@ -316,7 +299,7 @@ response = client.chat.completions.create(
 2. **Connect GitHub repo**
 
 3. **Add environment variables:**
-   - `OPENAI_API_KEY`
+   - `ANTHROPIC_API_KEY`
    - `ALLOWED_ORIGINS` (your frontend URL)
 
 4. **Deploy automatically** from main branch
@@ -390,9 +373,9 @@ Generate multiple versions:
 
 ## 🛠️ Troubleshooting
 
-### "OpenAI API key not found"
+### "Anthropic API key not found"
 - Check `.env` file exists
-- Verify `OPENAI_API_KEY=` has your actual key
+- Verify `ANTHROPIC_API_KEY=` has your actual key
 - Restart the server after changing `.env`
 
 ### "Could not extract text from PDF"
@@ -400,12 +383,12 @@ Generate multiple versions:
 - Try copying text from PDF manually and use `/analyze-text` endpoint
 
 ### "JSON parsing error"
-- GPT-4 occasionally returns invalid JSON
+- The model occasionally returns invalid or cut-off JSON (the evaluation suite measures how often)
 - Agent has fallback logic - try again
-- If persistent, check OpenAI API status
+- If persistent, check the Anthropic API status
 
 ### "Rate limit exceeded"
-- OpenAI has rate limits on free tier
+- The API has rate limits that depend on your usage tier
 - Wait a minute and try again
 - Upgrade to paid tier for higher limits
 
@@ -442,7 +425,8 @@ MIT License (see [LICENSE](LICENSE)). Feel free to use it for your own job searc
 
 - **LangGraph** - For the agent orchestration framework
 - **FastAPI** - For the blazing-fast API framework
-- **OpenAI** - For GPT-4 that powers the agents
+- **Anthropic** - Claude powers the agents
+- **Inspect AI** (UK AI Security Institute) - evaluation framework
 
 ---
 
